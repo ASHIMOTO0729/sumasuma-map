@@ -97,7 +97,7 @@ $('models').classList.toggle('wide',S.c==='iPad'||S.c==='Apple Watch');$('models
 root.querySelectorAll('#models button').forEach(function(b){b.onclick=function(){S.m=b.getAttribute('data-m');S.r=[];S.q={};S.x=0;S.op={s3:1,s4:1};drawModels();drawReps();upd();go('s3')}})}
 function drawReps(){var box=$('reps');box.innerHTML='';if(!S.m)return;
 var list=D[S.c][S.m].concat([OTH]),m=mob(),hid=0,more=null;
-list.forEach(function(x,i){var on=S.r.indexOf(x[0])>=0,oth=x===OTH;if(oth&&hid){more=document.createElement('button');more.type='button';more.className='more';more.textContent='ほかの修理を見る（'+hid+'件）';more.onclick=function(){S.x=1;drawReps();layout()};box.appendChild(more)}if(!oth&&m&&!S.x&&i>=MOBN&&!on){hid++;return}
+list.forEach(function(x,i){var on=S.r.indexOf(x[0])>=0,oth=x===OTH;if(m&&!S.x&&i>=MOBN&&!on){hid++;return}
 var d=document.createElement('div'),ol=olOf(x[0]),pg=pageOf(x[0]),p=fmt(pv(x));d.className='rep'+(on?' on':'');
 var hx='<label class="rh"><input type="checkbox"'+(on?' checked':'')+'><span class="n">'+esc(x[0])+(ol&&!on?'<small>有機ELも選べます</small>':'')+'</span><span class="p'+(p?'':' ask')+'">'+(p||(oth?'お見積り':'お問い合わせ'))+'</span></label>';
 if(on&&oth)hx+='<div class="rx"><p class="ot">一覧にない修理や、どこが悪いか分からない場合も対応できます。症状をお送りいただければ、お見積りをお伝えします。</p><div class="ob"><a class="oln" href="'+LINE_URL+'" target="_blank" rel="noopener">LINEで相談</a><a class="otl" href="tel:05017930004" target="_top">電話で相談</a></div></div>';
@@ -109,7 +109,7 @@ d.innerHTML=hx;
 d.querySelector('input').onchange=function(){var k=S.r.indexOf(x[0]);if(k>=0){S.r.splice(k,1);delete S.q[x[0]]}else S.r.push(x[0]);drawReps();upd();if(S.r.length&&!mob())go('s4')};
 d.querySelectorAll('.qs button').forEach(function(b){b.onclick=function(){S.q[x[0]]=b.getAttribute('data-q');drawReps();upd()}});
 box.appendChild(d)});
-}
+if(hid){more=document.createElement('button');more.type='button';more.className='more';more.textContent='ほかの修理を見る（'+hid+'件）';more.onclick=function(){S.x=1;drawReps();layout()};box.appendChild(more)}}
 function go(id){var e=$(id),first=e.hidden;e.hidden=false;if(mob()){layout();setTimeout(function(){jump($('s1'))},60);return}if(first){var r=e.getBoundingClientRect();if(r.top>window.innerHeight-120)window.scrollBy({top:r.top-window.innerHeight*0.35,behavior:'smooth'})}}
 function jump(e){var a=document.createElement('div');a.style.cssText='position:absolute;left:0;width:1px;height:1px;top:'+Math.max(0,e.getBoundingClientRect().top-root.getBoundingClientRect().top-70)+'px';root.appendChild(a);try{a.scrollIntoView({behavior:'smooth',block:'start'})}catch(x){a.scrollIntoView(true)}setTimeout(function(){a.remove()},1500)}
 function layout(){var m=mob();['s1','s2','s3','s4'].forEach(function(id){var e=$(id);if(m)e.hidden=(isAsk()&&(id==='s2'||id==='s3'));e.classList.toggle('col',m&&!S.op[id]);e.classList.toggle('opn',m&&!!S.op[id])});
